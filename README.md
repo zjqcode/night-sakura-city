@@ -5,6 +5,8 @@
 
 **在线预览：** https://zjqcode.github.io/night-sakura-city/
 
+![夜櫻浅草 · 帝都花月城](docs/preview.png)
+
 ## 场景与机位
 
 页面内置 6 个地标机位，底部按钮或数字键 `1`–`6` 切换：
