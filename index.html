@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>夜櫻浅草 · 帝都花月城 3D 浮世绘场景</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Shippori+Mincho:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-vfr-yK0S.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bm2HKAW2.css">
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <!-- Optional Vertical Poster Calligraphy -->
+    <div id="poster-overlay" class="poster-overlay" aria-hidden="true">
+      <div class="poster-line poster-line--sub">此処は宴</div>
+      <div class="poster-line poster-line--main">夜櫻花月城</div>
+    </div>
+
+    <!-- Top-Left Vertical Ukiyo-e Cartouche -->
+    <aside id="cartouche" class="cartouche">
+      <div class="cartouche-inner">
+        <span class="cartouche-title">夜櫻浅草</span>
+        <span class="cartouche-sub">帝都花月城版画景</span>
+      </div>
+      <div class="cartouche-seal" title="浮世絵半調刷">桜</div>
+    </aside>
+
+    <!-- Top-Right Action Strip -->
+    <nav class="action-strip" aria-label="场景互动">
+      <button id="btn-gust" class="ink-btn" title="唤起花吹雪 (Space)">
+        <span class="btn-dot"></span>花吹雪
+      </button>
+      <button id="btn-firework" class="ink-btn" title="燃放浮世绘半调花火 (F)">
+        放花火
+      </button>
+      <button id="btn-bell" class="ink-btn" title="鸣响浅草电车铃 (B)">
+        电车铃
+      </button>
+      <button id="btn-audio" class="ink-btn ink-btn--music-pulse" title="点击奏响大正夜樱古筝笛韵配乐">
+        ♪ 夜樱乐曲 · 静
+      </button>
+      <button id="btn-drawer" class="ink-btn" title="展开版画调色面板">
+        版画调色
+      </button>
+      <button id="btn-zen" class="ink-btn ink-btn--seal" title="纯粹赏景模式 (H)">
+        纯粹画面
+      </button>
+    </nav>
+
+    <!-- Zen Mode Exit Pill -->
+    <button id="btn-zen-exit" class="zen-exit hidden" title="恢复界面 (H)">
+      显印章 · H
+    </button>
+
+    <!-- Collapsible Style Drawer (closed by default) -->
+    <section id="style-drawer" class="style-drawer hidden" aria-label="版画与场景参数">
+      <header class="drawer-header">
+        <span class="drawer-title">浮世绘半调调色</span>
+        <button id="btn-drawer-close" class="drawer-close" aria-label="关闭">✕</button>
+      </header>
+      <div class="drawer-body">
+        <label class="control-row">
+          <div class="control-label">
+            <span>半调网点</span>
+            <output id="val-halftone">0.85</output>
+          </div>
+          <input id="ctrl-halftone" type="range" min="0" max="1.4" step="0.05" value="0.85" />
+        </label>
+
+        <label class="control-row">
+          <div class="control-label">
+            <span>版画描边</span>
+            <output id="val-outline">0.90</output>
+          </div>
+          <input id="ctrl-outline" type="range" min="0" max="1.2" step="0.05" value="0.9" />
+        </label>
+
+        <label class="control-row">
+          <div class="control-label">
+            <span>和纸肌理</span>
+            <output id="val-grain">0.45</output>
+          </div>
+          <input id="ctrl-grain" type="range" min="0" max="1.0" step="0.05" value="0.45" />
+        </label>
+
+        <label class="control-row">
+          <div class="control-label">
+            <span>花吹雪密度</span>
+            <output id="val-petals">1.00</output>
+          </div>
+          <input id="ctrl-petals" type="range" min="0.15" max="1.0" step="0.05" value="1.0" />
+        </label>
+
+        <label class="control-row">
+          <div class="control-label">
+            <span>电车速度</span>
+            <output id="val-tram-speed">1.0x</output>
+          </div>
+          <input id="ctrl-tram-speed" type="range" min="0" max="2.4" step="0.1" value="1.0" />
+        </label>
+
+        <label class="control-row">
+          <div class="control-label">
+            <span>乐曲音量</span>
+            <output id="val-bgm-vol">0.75</output>
+          </div>
+          <input id="ctrl-bgm-vol" type="range" min="0" max="1.0" step="0.05" value="0.75" />
+        </label>
+
+        <div class="control-row">
+          <div class="control-label"><span>夜色调</span></div>
+          <div class="segmented" id="ctrl-sky-mode">
+            <button data-mode="auto" class="seg-btn active">随景</button>
+            <button data-mode="plum" class="seg-btn">梅夜</button>
+            <button data-mode="indigo" class="seg-btn">蓝染</button>
+          </div>
+        </div>
+
+        <label class="control-toggle">
+          <input id="ctrl-auto-fireworks" type="checkbox" checked />
+          <span>自动花火大会</span>
+        </label>
+
+        <label class="control-toggle">
+          <input id="ctrl-poster" type="checkbox" />
+          <span>海报竖排题字</span>
+        </label>
+
+        <button id="btn-chase-view" class="ink-btn" style="width: 100%; justify-content: center;">
+          电车跟拍视角 (7)
+        </button>
+      </div>
+    </section>
+
+    <!-- Bottom Curated View-Switcher Bar (6 Landmark Views) -->
+    <footer class="view-bar" aria-label="机位切换">
+      <div class="view-pills">
+        <button class="view-pill active" data-view="tram" title="快捷键 1">
+          <span class="pill-num">壹</span>浅草电车
+        </button>
+        <button class="view-pill" data-view="lanternAlley" title="快捷键 2">
+          <span class="pill-num">贰</span>提灯夜宴
+        </button>
+        <button class="view-pill" data-view="bridge" title="快捷键 3">
+          <span class="pill-num">叁</span>月见石桥
+        </button>
+        <button class="view-pill" data-view="tower" title="快捷键 4">
+          <span class="pill-num">肆</span>凌云花火
+        </button>
+        <button class="view-pill" data-view="panorama" title="快捷键 5">
+          <span class="pill-num">伍</span>帝都全景
+        </button>
+        <button class="view-pill" data-view="topdown" title="快捷键 6">
+          <span class="pill-num">陆</span>桜轮俯瞰
+        </button>
+      </div>
+      <div class="hint-strip">
+        左键拖拽环顾 · 滚轮缩放 · 点击高塔/夜空放花火 · 点击电车/灯笼/明月互动 · 1-6 切镜
+      </div>
+    </footer>
+
+  </body>
+</html>
